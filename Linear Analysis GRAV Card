@@ -1,0 +1,45 @@
+SOL 101
+CEND
+  DISPLACEMENT = ALL
+  STRESS=ALL
+  SPCFORCES=ALL
+SUBCASE       1
+  SUBTITLE  = 1g_vert down_-ve_z_dir
+  SPC =        100
+  LOAD =       200
+SUBCASE       2
+  SUBTITLE  = 2g_vert down_-ve_z_dir
+  SPC =        100
+  LOAD =       300
+SUBCASE       3
+  SUBTITLE  = 2.5g_fwd_-ve_x_dir
+  SPC =        100
+  LOAD =       400
+SUBCASE       4
+  SUBTITLE  = 1.5g_lat_+ve_y_dir
+  SPC =        100
+  LOAD =       500
+SUBCASE       5
+  SUBTITLE  = 1g_All
+  SPC =        100
+  LOAD =       600  
+BEGIN BULK
+PARAM,AUTOSPC,NO      
+PARAM,MAXRATIO,1.0+8   
+PARAM,POST,-1  
+PARAM, GRDPNT, 0
+$
+include 'include\insert your file name here.bdf'
+$
+SPCADD,100,1
+LOAD,200,1.0,1.0,13
+LOAD,300,1.0,2.0,13
+LOAD,400,1.0,2.5,11
+LOAD,500,1.0,1.5,12
+LOAD,600,1.0,1.0,11,1.0,12,1.0,13
+$
+GRAV,11,0,9810.0, -1.0, 0.0, 0.0
+GRAV,12,0,9810.0, 0.0, 1.0, 0.0  {GRAVITY CARD is used for 1G self-load linear Analysis}
+GRAV,13,0,9810.0, 0.0, 0.0, -1.0
+$
+ENDDATA
